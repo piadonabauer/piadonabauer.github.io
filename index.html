@@ -9,8 +9,8 @@
     :root {
       --text: #22272e;
       --muted: #69707a;
-      --accent: #7c3aed;
-      --accent-soft: #f3eefc;
+      --accent: #0f766e;
+      --accent-soft: #e7f3f1;
       --rule: #eceae6;
       --bg: #fdfcfa;
       --card: #ffffff;
@@ -158,6 +158,21 @@
     .project .name { font-weight: 600; margin-bottom: 4px; }
     .project .desc { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
 
+    .hobby-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .hobby-tags span {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
     footer {
       margin-top: 60px;
       color: var(--muted);
@@ -256,7 +271,7 @@
       <div class="date">06/2024 - 09/2024</div>
     </div>
     <div class="item">
-      <div class="what"><strong>NLP Engineer Intern</strong>, Continental (Singapore)</div>
+      <div class="what"><strong>Natural Language Processing Engineer Intern</strong>, <a href="https://www.continental.com/en/">Continental</a> (Singapore)</div>
       <div class="date">01/2024 - 04/2024</div>
     </div>
 
@@ -264,7 +279,7 @@
     <div class="item">
       <div class="what">
         <strong>Student Research Assistant</strong>, University of Regensburg
-        <div class="detail">LLMs for predictive NLP text modeling and data augmentation; statistical analysis of model outputs and semantic feature representations.</div>
+        <div class="detail">Large language models for predictive text modeling and data augmentation; statistical analysis of model outputs and semantic feature representations.</div>
       </div>
       <div class="date">05/2023 - 03/2024</div>
     </div>
@@ -317,6 +332,20 @@
         <div class="detail">Coursework in Deep Learning, Artificial Intelligence, and Korean. 3.8 GPA.</div>
       </div>
       <div class="date">09/2023 - 12/2023</div>
+    </div>
+
+    <h2>Beyond the Screen</h2>
+    <p>
+      I love traveling and spending time abroad; I have lived in five countries so far.
+      When I am not training models, you will probably find me with a book and a good matcha,
+      listening to German indie pop, or baking and cooking.
+    </p>
+    <div class="hobby-tags">
+      <span>Traveling</span>
+      <span>Reading</span>
+      <span>Matcha</span>
+      <span>German indie pop</span>
+      <span>Baking &amp; cooking</span>
     </div>
 
     <footer>
