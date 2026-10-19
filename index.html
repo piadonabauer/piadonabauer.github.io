@@ -4,16 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pia Donabauer</title>
-  <meta name="description" content="Pia Donabauer — Machine Learning Engineer and M.Sc. Computer Science student at LMU Munich, researching generative and multimodal AI.">
+  <meta name="description" content="Pia Donabauer: Machine Learning Engineer and M.Sc. Computer Science student at LMU Munich, researching generative and multimodal AI.">
   <style>
     :root {
-      --text: #1f2328;
-      --muted: #6a737d;
-      --accent: #8a4baf;
-      --rule: #e8e8e8;
-      --bg: #ffffff;
+      --text: #22272e;
+      --muted: #69707a;
+      --accent: #7c3aed;
+      --accent-soft: #f3eefc;
+      --rule: #eceae6;
+      --bg: #fdfcfa;
+      --card: #ffffff;
     }
     * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--bg);
@@ -23,77 +26,152 @@
       line-height: 1.65;
     }
     .page {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 56px 24px 72px;
+      padding: 64px 24px 72px;
     }
     header {
       display: flex;
-      gap: 32px;
+      gap: 40px;
       align-items: flex-start;
       flex-wrap: wrap;
     }
-    .intro { flex: 1 1 380px; }
+    .intro { flex: 1 1 400px; }
     h1 {
-      font-size: 2rem;
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 2.4rem;
       margin: 0 0 4px;
-      font-weight: 650;
-      letter-spacing: -0.02em;
+      font-weight: 600;
+      letter-spacing: -0.01em;
     }
     .subtitle {
       color: var(--muted);
-      margin: 0 0 16px;
+      margin: 0 0 18px;
+      font-size: 1.02rem;
     }
     .portrait {
-      width: 160px;
-      height: 160px;
+      width: 170px;
+      height: 170px;
       object-fit: cover;
-      border-radius: 10px;
+      border-radius: 50%;
       flex-shrink: 0;
+      border: 4px solid #fff;
+      box-shadow: 0 2px 14px rgba(34, 39, 46, 0.12);
     }
-    .links {
-      margin-top: 14px;
-      font-size: 0.95rem;
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .icon-links {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
     }
-    .links a { margin-right: 14px; white-space: nowrap; }
-    a {
+    .icon-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-soft);
       color: var(--accent);
+      transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .icon-links a:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
       text-decoration: none;
     }
-    a:hover { text-decoration: underline; }
+    .icon-links svg { width: 19px; height: 19px; fill: currentColor; }
+
     h2 {
-      font-size: 1.15rem;
-      font-weight: 650;
-      margin: 44px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--rule);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin: 52px 0 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--rule);
     }
     p { margin: 0 0 12px; }
-    ul { margin: 0; padding-left: 20px; }
-    li { margin-bottom: 10px; }
-    .pub-venue { color: var(--muted); }
+
+    /* Publications with figures */
+    .pub {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      transition: box-shadow 0.15s ease;
+    }
+    .pub:hover { box-shadow: 0 3px 16px rgba(34, 39, 46, 0.08); }
+    .pub img {
+      width: 150px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 8px;
+      flex-shrink: 0;
+      background: #eee;
+    }
+    .pub .pub-title {
+      font-weight: 600;
+      line-height: 1.45;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .pub .pub-meta { color: var(--muted); font-size: 0.92rem; }
+    .pub .pub-meta .venue { color: var(--accent); font-weight: 500; }
+
+    /* Experience / education items */
     .item {
       display: flex;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .item .date {
       color: var(--muted);
       white-space: nowrap;
-      font-size: 0.92rem;
-      padding-top: 2px;
+      font-size: 0.9rem;
+      padding-top: 3px;
     }
     .item .what strong { font-weight: 600; }
-    .item .what .detail { color: var(--muted); font-size: 0.95rem; }
+    .item .what .detail { color: var(--muted); font-size: 0.94rem; }
+
+    /* Projects */
+    .projects {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .project {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      padding: 16px 18px;
+      transition: box-shadow 0.15s ease;
+    }
+    .project:hover { box-shadow: 0 3px 16px rgba(34, 39, 46, 0.08); }
+    .project .name { font-weight: 600; margin-bottom: 4px; }
+    .project .desc { color: var(--muted); font-size: 0.92rem; line-height: 1.55; }
+
     footer {
-      margin-top: 56px;
+      margin-top: 60px;
       color: var(--muted);
       font-size: 0.85rem;
+      text-align: center;
     }
-    @media (max-width: 560px) {
-      header { flex-direction: column-reverse; }
-      .portrait { width: 140px; height: 140px; }
+
+    @media (max-width: 600px) {
+      header { flex-direction: column-reverse; align-items: center; text-align: center; }
+      .intro { text-align: left; }
+      .icon-links { justify-content: flex-start; }
+      .pub { flex-direction: column; }
+      .pub img { width: 100%; height: 140px; }
+      .projects { grid-template-columns: 1fr; }
       .item { flex-direction: column; gap: 0; }
     }
   </style>
@@ -104,92 +182,141 @@
     <header>
       <div class="intro">
         <h1>Pia Donabauer</h1>
-        <p class="subtitle">Machine Learning Engineer &amp; M.Sc. Computer Science student</p>
+        <p class="subtitle">Machine Learning Engineer &middot; M.Sc. Computer Science Student</p>
         <p>
           I am a computer science master's student at <a href="https://www.lmu.de/en/">LMU Munich</a>,
           currently writing my thesis at the <a href="https://ommer-lab.com/">CompVis Lab (Ommer&nbsp;Lab)</a>
           on adaptive image patchification. Alongside my studies, I work as a Machine Learning Engineer
           at <a href="https://www.canva.com/">Canva</a>, doing applied research in generative and
-          multimodal AI &mdash; from text-guided image editing to segmentation and inpainting.
+          multimodal AI, from text-guided image editing to segmentation and inpainting.
         </p>
         <p>
           My research interests lie in generative models, multimodal learning, and efficient visual
           representations.
         </p>
-        <div class="links">
-          <a href="mailto:donabauerpia@gmail.com">Email</a>
-          <a href="https://github.com/piadonabauer">GitHub</a>
-          <a href="https://scholar.google.com/citations?user=ppxCRcUAAAAJ">Google Scholar</a>
-          <a href="https://www.linkedin.com/in/pia-donabauer-167543213/">LinkedIn</a>
+        <div class="icon-links">
+          <a href="mailto:donabauerpia@gmail.com" aria-label="Email" title="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </a>
+          <a href="https://github.com/piadonabauer" aria-label="GitHub" title="GitHub">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          </a>
+          <a href="https://scholar.google.com/citations?user=ppxCRcUAAAAJ" aria-label="Google Scholar" title="Google Scholar">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.749-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/in/pia-donabauer-167543213/" aria-label="LinkedIn" title="LinkedIn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+          </a>
         </div>
       </div>
       <img class="portrait" src="assets/me.jpg" alt="Portrait of Pia Donabauer">
     </header>
 
     <h2>Publications</h2>
-    <ul>
-      <li>
-        <a href="https://openaccess.thecvf.com/content/CVPR2026W/CVEU/papers/Donabauer_Learning_Temporal_Relations_for_Evaluating_Instruction-Guided_Image_Editing_in_Vision-Language_CVPRW_2026_paper.pdf">Learning Temporal Relations for Evaluating Instruction-Guided Image Editing in Vision-Language Models</a><br>
-        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; CVPR Workshops, 2026</span>
-      </li>
-      <li>
-        <a href="https://dl.acm.org/doi/10.1145/3746252.3761089">Exploring the Impact of Warnings on User Perception towards AI-generated Content in Search Results</a><br>
-        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; CIKM, 2025</span>
-      </li>
-      <li>
-        <a href="https://aclanthology.org/2024.germeval-2.6/">Exploring the Effectiveness of Multi-Task Transformers vs. Traditional Models for Sexism Detection</a><br>
-        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; KONVENS, 2024</span>
-      </li>
-      <li>
-        <a href="https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2024.1425820/full">M.I.N.I.-KID Interviews with Adolescents: A Corpus-Based Language Analysis of Adolescents with Depressive Disorders and Opportunities for Continuation Using ChatGPT</a><br>
-        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; Frontiers in Psychiatry, 2024</span>
-      </li>
-    </ul>
 
-    <h2>Experience</h2>
-    <div class="item">
-      <div class="what">
-        <strong>Machine Learning Engineer, Canva</strong> (remote)
-        <div class="detail">Applied research &amp; productionization in generative and multimodal AI; shipped model updates to 1.8M monthly active users.</div>
+    <div class="pub">
+      <img src="assets/pubs/cvprw2026.jpg" alt="Key figure: Learning Temporal Relations">
+      <div>
+        <a class="pub-title" href="https://openaccess.thecvf.com/content/CVPR2026W/CVEU/papers/Donabauer_Learning_Temporal_Relations_for_Evaluating_Instruction-Guided_Image_Editing_in_Vision-Language_CVPRW_2026_paper.pdf">Learning Temporal Relations for Evaluating Instruction-Guided Image Editing in Vision-Language Models</a>
+        <div class="pub-meta"><strong>Pia Donabauer</strong> et al. &middot; <span class="venue">CVPR Workshops 2026</span></div>
       </div>
-      <div class="date">2025 &ndash; present</div>
+    </div>
+
+    <div class="pub">
+      <img src="assets/pubs/cikm2025.jpg" alt="Key figure: Warnings on AI-generated Content">
+      <div>
+        <a class="pub-title" href="https://dl.acm.org/doi/10.1145/3746252.3761089">Exploring the Impact of Warnings on User Perception towards AI-generated Content in Search Results</a>
+        <div class="pub-meta"><strong>Pia Donabauer</strong> et al. &middot; <span class="venue">CIKM 2025</span> &middot; poster at Women in Data Science 2024</div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img src="assets/pubs/konvens2024.jpg" alt="Key figure: Multi-Task Transformers for Sexism Detection">
+      <div>
+        <a class="pub-title" href="https://aclanthology.org/2024.germeval-2.6/">Exploring the Effectiveness of Multi-Task Transformers vs. Traditional Models for Sexism Detection</a>
+        <div class="pub-meta"><strong>Pia Donabauer</strong> et al. &middot; <span class="venue">KONVENS 2024</span></div>
+      </div>
+    </div>
+
+    <div class="pub">
+      <img src="assets/pubs/frontiers2024.jpg" alt="Key figure: M.I.N.I.-KID Interviews">
+      <div>
+        <a class="pub-title" href="https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2024.1425820/full">M.I.N.I.-KID Interviews with Adolescents: A Corpus-Based Language Analysis of Adolescents with Depressive Disorders and Opportunities for Continuation Using ChatGPT</a>
+        <div class="pub-meta"><strong>Pia Donabauer</strong> et al. &middot; <span class="venue">Frontiers in Psychiatry 2024</span></div>
+      </div>
+    </div>
+
+    <h2>Work Experience</h2>
+    <div class="item">
+      <div class="what"><strong>Machine Learning Engineer</strong>, <a href="https://www.canva.com/">Canva</a> (remote)</div>
+      <div class="date">02/2025 - present</div>
     </div>
     <div class="item">
-      <div class="what">
-        <strong>ML Engineer Intern, Canva</strong> (Vienna)
-        <div class="detail">Built a one-click blemish removal tool for Canva's Photo AI suite.</div>
-      </div>
-      <div class="date">2024</div>
+      <div class="what"><strong>Machine Learning Engineer Intern</strong>, <a href="https://www.canva.com/">Canva</a> (Vienna, Austria)</div>
+      <div class="date">06/2024 - 09/2024</div>
     </div>
     <div class="item">
+      <div class="what"><strong>NLP Engineer Intern</strong>, Continental (Singapore)</div>
+      <div class="date">01/2024 - 04/2024</div>
+    </div>
+
+    <h2>Academic Experience</h2>
+    <div class="item">
       <div class="what">
-        <strong>NLP Engineer Intern, Continental</strong> (Singapore)
-        <div class="detail">Multimodal transformer for structured PDF parsing and token classification.</div>
+        <strong>Student Research Assistant</strong>, University of Regensburg
+        <div class="detail">LLMs for predictive NLP text modeling and data augmentation; statistical analysis of model outputs and semantic feature representations.</div>
       </div>
-      <div class="date">2024</div>
+      <div class="date">05/2023 - 03/2024</div>
+    </div>
+
+    <h2>Personal Projects</h2>
+    <div class="projects">
+      <div class="project">
+        <div class="name">4D VAE for Multi-View Head Avatars</div>
+        <div class="desc">Extended WAN's 3D VAE to a 4D latent representation for multi-view videos, with a shared latent space across spatial, temporal and view dimensions.</div>
+      </div>
+      <div class="project">
+        <div class="name">Uncertainty Quantification in Generative Models</div>
+        <div class="desc">Parameter-efficient hypernetwork generating input-conditioned adapter weights for a frozen generative model to quantify epistemic and aleatoric uncertainty.</div>
+      </div>
+      <div class="project">
+        <div class="name">Diversity in Image Generation via SDE Sampling</div>
+        <div class="desc">Large-scale experiments on how sampling strategies, contrastive guidance and parameter tuning affect quality, coverage and semantic alignment.</div>
+      </div>
+      <div class="project">
+        <div class="name">Clinical Trial Matching via NER</div>
+        <div class="desc">Fine-tuned LLMs for Named Entity Recognition and built vector-embedding pipelines to match clinical trial criteria to patient records.</div>
+      </div>
     </div>
 
     <h2>Education</h2>
     <div class="item">
       <div class="what">
-        <strong>M.Sc. Computer Science, LMU Munich</strong>
-        <div class="detail">Thesis at the CompVis Lab (Ommer Lab) on adaptive image patchification.</div>
+        <strong>M.Sc. Computer Science</strong>, LMU Munich
+        <div class="detail">Thesis at the <a href="https://ommer-lab.com/">CompVis Lab (Ommer Lab)</a> on adaptive image patchification. Current grade: 1.1 (3.9 GPA).</div>
       </div>
-      <div class="date">2024 &ndash; 2027</div>
+      <div class="date">2024 - 2027</div>
     </div>
     <div class="item">
       <div class="what">
-        <strong>Semester abroad, University of Toronto</strong>
-        <div class="detail">Research on streaming diffusion models (embARC) and multi-view head reconstruction (Computational Imaging Group).</div>
+        <strong>Semester Abroad</strong>, University of Toronto
+        <div class="detail">Research on streaming diffusion models (<a href="https://www.embarclab.com/">embARC Research Group</a>) and multi-view head reconstruction (<a href="https://tcig.ca/">Computational Imaging Group</a>). 4.0 GPA.</div>
       </div>
-      <div class="date">2026</div>
+      <div class="date">01/2026 - 04/2026</div>
     </div>
     <div class="item">
       <div class="what">
-        <strong>B.A. Media Informatics &amp; Information Science, University of Regensburg</strong>
-        <div class="detail">Grade 1.0 (4.0 GPA). Semester abroad at Korea University, Seoul.</div>
+        <strong>B.A. Media Informatics &amp; Information Science</strong>, University of Regensburg
+        <div class="detail">Grade: 1.0 (4.0 GPA). Thesis: Learning Temporal Relations for Evaluating Instruction-Guided Image Editing.</div>
       </div>
-      <div class="date">2021 &ndash; 2025</div>
+      <div class="date">2021 - 2025</div>
+    </div>
+    <div class="item">
+      <div class="what">
+        <strong>Semester Abroad</strong>, Korea University, Seoul
+        <div class="detail">Coursework in Deep Learning, Artificial Intelligence, and Korean. 3.8 GPA.</div>
+      </div>
+      <div class="date">09/2023 - 12/2023</div>
     </div>
 
     <footer>
