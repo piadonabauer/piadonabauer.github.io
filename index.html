@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pia Donabauer</title>
+  <meta name="description" content="Pia Donabauer — Machine Learning Engineer and M.Sc. Computer Science student at LMU Munich, researching generative and multimodal AI.">
+  <style>
+    :root {
+      --text: #1f2328;
+      --muted: #6a737d;
+      --accent: #8a4baf;
+      --rule: #e8e8e8;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 24px 72px;
+    }
+    header {
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .intro { flex: 1 1 380px; }
+    h1 {
+      font-size: 2rem;
+      margin: 0 0 4px;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      margin: 0 0 16px;
+    }
+    .portrait {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+    .links {
+      margin-top: 14px;
+      font-size: 0.95rem;
+    }
+    .links a { margin-right: 14px; white-space: nowrap; }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 650;
+      margin: 44px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+    p { margin: 0 0 12px; }
+    ul { margin: 0; padding-left: 20px; }
+    li { margin-bottom: 10px; }
+    .pub-venue { color: var(--muted); }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 10px;
+    }
+    .item .date {
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 0.92rem;
+      padding-top: 2px;
+    }
+    .item .what strong { font-weight: 600; }
+    .item .what .detail { color: var(--muted); font-size: 0.95rem; }
+    footer {
+      margin-top: 56px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    @media (max-width: 560px) {
+      header { flex-direction: column-reverse; }
+      .portrait { width: 140px; height: 140px; }
+      .item { flex-direction: column; gap: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="intro">
+        <h1>Pia Donabauer</h1>
+        <p class="subtitle">Machine Learning Engineer &amp; M.Sc. Computer Science student</p>
+        <p>
+          I am a computer science master's student at <a href="https://www.lmu.de/en/">LMU Munich</a>,
+          currently writing my thesis at the <a href="https://ommer-lab.com/">CompVis Lab (Ommer&nbsp;Lab)</a>
+          on adaptive image patchification. Alongside my studies, I work as a Machine Learning Engineer
+          at <a href="https://www.canva.com/">Canva</a>, doing applied research in generative and
+          multimodal AI &mdash; from text-guided image editing to segmentation and inpainting.
+        </p>
+        <p>
+          My research interests lie in generative models, multimodal learning, and efficient visual
+          representations.
+        </p>
+        <div class="links">
+          <a href="mailto:donabauerpia@gmail.com">Email</a>
+          <a href="https://github.com/piadonabauer">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=ppxCRcUAAAAJ">Google Scholar</a>
+          <a href="https://www.linkedin.com/in/pia-donabauer-167543213/">LinkedIn</a>
+        </div>
+      </div>
+      <img class="portrait" src="assets/me.jpg" alt="Portrait of Pia Donabauer">
+    </header>
+
+    <h2>Publications</h2>
+    <ul>
+      <li>
+        <a href="https://openaccess.thecvf.com/content/CVPR2026W/CVEU/papers/Donabauer_Learning_Temporal_Relations_for_Evaluating_Instruction-Guided_Image_Editing_in_Vision-Language_CVPRW_2026_paper.pdf">Learning Temporal Relations for Evaluating Instruction-Guided Image Editing in Vision-Language Models</a><br>
+        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; CVPR Workshops, 2026</span>
+      </li>
+      <li>
+        <a href="https://dl.acm.org/doi/10.1145/3746252.3761089">Exploring the Impact of Warnings on User Perception towards AI-generated Content in Search Results</a><br>
+        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; CIKM, 2025</span>
+      </li>
+      <li>
+        <a href="https://aclanthology.org/2024.germeval-2.6/">Exploring the Effectiveness of Multi-Task Transformers vs. Traditional Models for Sexism Detection</a><br>
+        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; KONVENS, 2024</span>
+      </li>
+      <li>
+        <a href="https://www.frontiersin.org/journals/psychiatry/articles/10.3389/fpsyt.2024.1425820/full">M.I.N.I.-KID Interviews with Adolescents: A Corpus-Based Language Analysis of Adolescents with Depressive Disorders and Opportunities for Continuation Using ChatGPT</a><br>
+        <span class="pub-venue"><strong>Pia Donabauer</strong> et al. &mdash; Frontiers in Psychiatry, 2024</span>
+      </li>
+    </ul>
+
+    <h2>Experience</h2>
+    <div class="item">
+      <div class="what">
+        <strong>Machine Learning Engineer, Canva</strong> (remote)
+        <div class="detail">Applied research &amp; productionization in generative and multimodal AI; shipped model updates to 1.8M monthly active users.</div>
+      </div>
+      <div class="date">2025 &ndash; present</div>
+    </div>
+    <div class="item">
+      <div class="what">
+        <strong>ML Engineer Intern, Canva</strong> (Vienna)
+        <div class="detail">Built a one-click blemish removal tool for Canva's Photo AI suite.</div>
+      </div>
+      <div class="date">2024</div>
+    </div>
+    <div class="item">
+      <div class="what">
+        <strong>NLP Engineer Intern, Continental</strong> (Singapore)
+        <div class="detail">Multimodal transformer for structured PDF parsing and token classification.</div>
+      </div>
+      <div class="date">2024</div>
+    </div>
+
+    <h2>Education</h2>
+    <div class="item">
+      <div class="what">
+        <strong>M.Sc. Computer Science, LMU Munich</strong>
+        <div class="detail">Thesis at the CompVis Lab (Ommer Lab) on adaptive image patchification.</div>
+      </div>
+      <div class="date">2024 &ndash; 2027</div>
+    </div>
+    <div class="item">
+      <div class="what">
+        <strong>Semester abroad, University of Toronto</strong>
+        <div class="detail">Research on streaming diffusion models (embARC) and multi-view head reconstruction (Computational Imaging Group).</div>
+      </div>
+      <div class="date">2026</div>
+    </div>
+    <div class="item">
+      <div class="what">
+        <strong>B.A. Media Informatics &amp; Information Science, University of Regensburg</strong>
+        <div class="detail">Grade 1.0 (4.0 GPA). Semester abroad at Korea University, Seoul.</div>
+      </div>
+      <div class="date">2021 &ndash; 2025</div>
+    </div>
+
+    <footer>
+      &copy; 2026 Pia Donabauer
+    </footer>
+
+  </div>
+</body>
+</html>
