@@ -1,0 +1,4 @@
+# Keep draft CVs local; publish via assets/cv.pdf only
+cv-pia-donabauer-draft.pdf
+*.draft.pdf
+.DS_Store
